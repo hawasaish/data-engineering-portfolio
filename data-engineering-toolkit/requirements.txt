@@ -1,0 +1,9 @@
+# Data processing
+pyspark==3.5.5
+
+# Testing
+pytest>=8.0,<10.0
+
+# Code formatting and quality
+black>=24.0
+flake8>=7.0
