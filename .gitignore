@@ -8,6 +8,7 @@ data/raw/*
 data/bronze/*
 data/silver/*
 data/gold/*
+transaction-processing-engine/data/*
 
 !data/raw/.gitkeep
 !data/bronze/.gitkeep
