@@ -168,7 +168,7 @@ class TransactionReport:
         account_summary.write \
             .mode("overwrite") \
             .option("header", True) \
-            .csv("data/output/account_summary")
+            .csv("transaction-processing-engine/data/output/account_summary")
 
         logger.info("Account summary saved to the output directory successfully!")
         return account_summary

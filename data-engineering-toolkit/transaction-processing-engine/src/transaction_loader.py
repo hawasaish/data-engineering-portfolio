@@ -16,7 +16,7 @@ class Transaction:
     def load_transactions(self):
 
         raw_txns = self.spark.read.csv(
-            "data/input/transactions.csv",
+            "transaction-processing-engine/data/input/transactions.csv",
             header=True,
             inferSchema=True
         )
@@ -106,7 +106,7 @@ class TransactionValidator:
         rejected_txns.write \
             .mode("overwrite") \
             .option("header", True) \
-            .csv("data/output/rejected_transactions")
+            .csv("transaction-processing-engine/data/output/rejected_transactions")
 
         logger.info("Rejected transactions saved to the output directory successfully!")
 
@@ -130,7 +130,7 @@ class TransactionValidator:
         duplicate_txns.write \
             .mode("overwrite") \
             .option("header", True) \
-            .csv("data/output/duplicate_transactions")
+            .csv("transaction-processing-engine/data/output/duplicate_transactions")
         logger.info("Duplicate transactions saved to the output directory successfully!")
 
         # Remove duplicate txn_id
@@ -138,7 +138,7 @@ class TransactionValidator:
         valid_txns.write \
             .mode("overwrite") \
             .option("header", True) \
-            .csv("data/output/clean_transactions")
+            .csv("transaction-processing-engine/data/output/clean_transactions")
 
         logger.info("Clean transactions saved to the output directory successfully!")
 
